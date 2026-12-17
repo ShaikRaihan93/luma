@@ -1,0 +1,19 @@
+**/node_modules/
+**/dist/
+**/build/
+**/.gradle/
+**/data/
+**/.idea/
+**/.DS_Store
+**/local.properties
+**/test-results/
+**/playwright-report/
+.env
+frontend/.env.local
+*.log
+*.jks
+*.keystore
+*private-profile-backup.json
+*admin-access.txt
+# Admin screenshots can contain real profile metadata.
+docs/luma-admin.png

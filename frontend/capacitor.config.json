@@ -1,0 +1,6 @@
+{
+  "appId": "com.luma.languages",
+  "appName": "Luma",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}
