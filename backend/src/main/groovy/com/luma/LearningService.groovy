@@ -11,14 +11,16 @@ import java.time.*;
 public class LearningService {
     private final LearnerRepository learners;
     private final CourseCatalog catalog;
-    public LearningService(LearnerRepository learners,CourseCatalog catalog) { this.learners=learners;this.catalog=catalog; }
+    private final AccountService accounts;
+    public LearningService(LearnerRepository learners,CourseCatalog catalog,AccountService accounts) { this.learners=learners;this.catalog=catalog;this.accounts=accounts; }
     static String hash(String token) {
         try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8))); }
         catch (NoSuchAlgorithmException e) { throw new IllegalStateException(e); }
     }
     String token(String authorization) {
         if(authorization==null || !authorization.startsWith("Bearer ") || authorization.length()>100) throw new ApiException(401,"Your learning profile could not be found. Please reconnect.");
-        return hash(authorization.substring(7));
+        String raw = hash(authorization.substring(7));
+        return learners.existsById(raw) ? raw : accounts.principal(authorization, "LEARNER").learner_id as String;
     }
     Learner learner(String auth) { return learners.findById(token(auth)).orElseThrow(() -> new ApiException(401,"Your learning profile could not be found. Please reconnect.")); }
     Learner locked(String auth) { return learners.locked(token(auth)).orElseThrow(() -> new ApiException(401,"Learning profile not found.")); }
@@ -83,11 +85,20 @@ public class LearningService {
             var q=questions.get(i);var expected=q.options().get(q.answer());boolean ok=expected.equals(answers.get(i));if(ok)correct++;
             feedback.add(Map.of("correct",ok,"answer",expected,"explanation",q.explanation(),"prompt",q.prompt()));
         }
+        l.activity.putIfAbsent(l.today(), 0);
         int score=(int)Math.round(correct*100.0/questions.size());boolean passed=score>=70;
         String key=l.course+":"+exercise;boolean first=passed&&!l.completed.containsKey(key);
         int xp=first?(game?60:30):0;
         if(passed) { l.completed.merge(key,score,Math::max);if(first)l.award(xp); }
         return Map.of("passed",passed,"score",score,"correct",correct,"total",questions.size(),"xpEarned",xp,"feedback",feedback,"dashboard",snapshot(l));
+    }
+    @Transactional(readOnly=true)
+    Map check(String auth, String id, boolean game, int index, String answer) {
+        def l = learner(auth); requireUnlocked(l, game ? id + '-game' : id)
+        def questions = game ? catalog.unit(l.course, id).game() : catalog.lesson(l.course, id).questions()
+        if (index < 0 || index >= questions.size()) throw new ApiException(400, 'Invalid question.')
+        def q = questions[index]; String expected = q.options()[q.answer()]
+        [correct: expected == answer, answer: expected, explanation: q.explanation()]
     }
     @Transactional
     public int chatActivity(String auth) {

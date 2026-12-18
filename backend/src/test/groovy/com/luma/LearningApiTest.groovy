@@ -13,7 +13,7 @@ import static org.assertj.core.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest(properties=["spring.datasource.url=jdbc:h2:mem:luma-test;MODE=MySQL;DB_CLOSE_DELAY=-1","spring.jpa.hibernate.ddl-auto=create-drop","luma.ai.key="])
+@SpringBootTest(properties=["spring.datasource.url=jdbc:h2:mem:luma-test;MODE=MySQL;DB_CLOSE_DELAY=-1","spring.jpa.hibernate.ddl-auto=validate","luma.ai.key="])
 @AutoConfigureMockMvc
 class LearningApiTest {
     @Autowired MockMvc mvc;

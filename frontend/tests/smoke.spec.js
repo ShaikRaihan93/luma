@@ -6,6 +6,11 @@ const courses = JSON.parse(
   ),
 );
 
+const optionName = (text) =>
+  new RegExp(
+    "^Option [1-4]: " + text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$",
+  );
+
 test("the learning journey works, persists progress, switches courses, and supports conversations", async ({
   page,
 }) => {
@@ -24,7 +29,7 @@ test("the learning journey works, persists progress, switches courses, and suppo
     dialog.getByRole("heading", { name: "Words for this lesson." }),
   ).toBeVisible();
   await dialog.getByRole("button", { name: "Ready? Let’s practise" }).click();
-  await dialog.getByRole("button", { name: "Hello", exact: true }).click();
+  await dialog.getByRole("button", { name: optionName("Hello") }).click();
   await dialog
     .getByRole("button", { name: "Review this lesson", exact: true })
     .click();
@@ -35,7 +40,7 @@ test("the learning journey works, persists progress, switches courses, and suppo
     .getByRole("button", { name: "Back to question", exact: true })
     .click();
   await expect(
-    dialog.getByRole("button", { name: "Hello", exact: true }),
+    dialog.getByRole("button", { name: optionName("Hello") }),
   ).toHaveClass(/selected/);
   const first = courses[0].units[0].lessons[0];
   for (let i = 0; i < first.questions.length; i++) {
@@ -47,6 +52,10 @@ test("the learning journey works, persists progress, switches courses, and suppo
         ),
       })
       .click();
+    await dialog
+      .getByRole("button", { name: "Check answer", exact: true })
+      .click();
+    await expect(dialog.locator(".answer-feedback")).toBeVisible();
     await dialog
       .getByRole("button", {
         name:
@@ -82,7 +91,9 @@ test("the learning journey works, persists progress, switches courses, and suppo
   ).toBeVisible();
   await expect(page.locator(".message-row.assistant")).toHaveCount(2);
   await expect(
-    page.getByText("Guided practice · Suggested paths, no AI corrections"),
+    page.getByText(
+      "Guided practice · Scripted replies, limited grammar checks",
+    ),
   ).toBeVisible();
   await page.getByRole("button", { name: /The corner café/ }).click();
   await expect(
@@ -121,6 +132,11 @@ test("grammar, both game rounds, and the next level unlock work together", async
   await expect(
     page.getByRole("button", { name: "Continue learning" }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Continue learning" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Words for this lesson." }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Close dialog" }).click();
   const token = await page.evaluate(() => localStorage.getItem("luma-token"));
   const headers = { Authorization: `Bearer ${token}` };
   const course = courses[0],
@@ -142,8 +158,12 @@ test("grammar, both game rounds, and the next level unlock work together", async
   await dialog.getByRole("button", { name: "Ready? Let’s practise" }).click();
   for (const [i, q] of unit.lessons[2].questions.entries()) {
     await dialog
-      .getByRole("button", { name: q.options[q.answer], exact: true })
+      .getByRole("button", { name: optionName(q.options[q.answer]) })
       .click();
+    await dialog
+      .getByRole("button", { name: "Check answer", exact: true })
+      .click();
+    await expect(dialog.locator(".answer-feedback")).toBeVisible();
     await dialog
       .getByRole("button", {
         name: i === 3 ? "See how you did" : "Next question",
@@ -169,8 +189,12 @@ test("grammar, both game rounds, and the next level unlock work together", async
   await dialog.getByRole("button", { name: "On to phrase quest" }).click();
   for (const [i, q] of unit.game.slice(4).entries()) {
     await dialog
-      .getByRole("button", { name: q.options[q.answer], exact: true })
+      .getByRole("button", { name: optionName(q.options[q.answer]) })
       .click();
+    await dialog
+      .getByRole("button", { name: "Check answer", exact: true })
+      .click();
+    await expect(dialog.locator(".answer-feedback")).toBeVisible();
     await dialog
       .getByRole("button", {
         name: i === 3 ? "See how you did" : "Next question",
@@ -290,10 +314,12 @@ test("German has 20 core levels and independent number lessons", async ({
   await expect(
     page.getByRole("button", { name: /Polite requests with würde/ }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Level 1: First words", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Level 1: First words", exact: true })
+    .click();
   await page.evaluate(() => window.scrollTo(0, 0));
-  const toastClose=page.getByRole("button",{name:"Dismiss notification"});
-  if(await toastClose.count())await toastClose.click();
+  const toastClose = page.getByRole("button", { name: "Dismiss notification" });
+  if (await toastClose.count()) await toastClose.click();
   await page.screenshot({
     path: "../docs/luma-german-desktop.png",
     fullPage: false,
@@ -316,8 +342,12 @@ test("German has 20 core levels and independent number lessons", async ({
     .units.find((u) => u.id === "num-counting").lessons[0];
   for (const [i, q] of lesson.questions.entries()) {
     await dialog
-      .getByRole("button", { name: q.options[q.answer], exact: true })
+      .getByRole("button", { name: optionName(q.options[q.answer]) })
       .click();
+    await dialog
+      .getByRole("button", { name: "Check answer", exact: true })
+      .click();
+    await expect(dialog.locator(".answer-feedback")).toBeVisible();
     await dialog
       .getByRole("button", {
         name:

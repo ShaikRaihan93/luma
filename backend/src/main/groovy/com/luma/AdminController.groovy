@@ -13,14 +13,24 @@ class AdminController {
     AdminController(AdminService service) { this.service = service }
 
     static class Credentials {
-        @NotBlank @Size(max = 200) String password
+        @NotBlank @Size(max = 128) String password
+        @Size(max = 120) String username = 'owner'
     }
 
     @PostMapping('/session')
     Map login(@Valid @RequestBody Credentials credentials, HttpServletRequest request) {
-        service.login(credentials.password, request.remoteAddr)
+        service.login(credentials.password, request.remoteAddr, credentials.username)
     }
 
+    @PostMapping('/accounts')
+    Map add(@RequestHeader(value='Authorization',required=false) String auth,@Valid @RequestBody Credentials credentials,HttpServletRequest request) {
+        service.accounts.addAdmin(auth,credentials.username,credentials.password,request.remoteAddr)
+    }
+    @GetMapping('/audit')
+    List audit(@RequestHeader(value='Authorization',required=false) String auth) {
+        service.authenticate(auth)
+        service.db.queryForList('SELECT username,action,client_address,occurred_at FROM admin_audit ORDER BY occurred_at DESC LIMIT 100')
+    }
     @DeleteMapping('/session')
     Map logout(@RequestHeader(value = 'Authorization', required = false) String authorization) {
         service.logout(authorization)

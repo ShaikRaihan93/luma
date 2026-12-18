@@ -5,7 +5,40 @@ export class ApiError extends Error {
     this.status = status;
   }
 }
+let creatingProfile;
+async function ensureProfile() {
+  if (localStorage.getItem("luma-token")) return;
+  if (!creatingProfile)
+    creatingProfile = (async () => {
+      const preferences = readSaved("luma-guest", {
+        name: "Explorer",
+        course: "es",
+        zone: zone(),
+      });
+      const response = await fetch(`${API_BASE}/api/session`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: preferences.name,
+          course: preferences.course,
+          zone: preferences.zone,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok)
+        throw new ApiError(
+          data.message || "Please try again later.",
+          response.status,
+        );
+      localStorage.setItem("luma-token", data.token);
+    })().finally(() => {
+      creatingProfile = null;
+    });
+  await creatingProfile;
+}
 export async function api(path, { method = "GET", body, signal } = {}) {
+  if (!["/catalog", "/status", "/session", "/account/session"].includes(path))
+    await ensureProfile();
   let response;
   try {
     response = await fetch(`${API_BASE}/api${path}`, {

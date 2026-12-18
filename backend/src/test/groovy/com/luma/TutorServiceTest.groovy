@@ -34,4 +34,38 @@ class TutorServiceTest {
         var reply=service.chat("test",new CourseCatalog(mapper).course("de"),new TutorService.ChatRequest("cafe","Einen Kaffee, bitte.",List.of()));
         assertThat(reply.mode()).isEqualTo("guided");assertThat(reply.notice()).contains("temporarily unavailable");assertThat(reply.correction()).isEmpty();
     }
+    @Test void anthropicAdapterUsesMessagesApiAndParsesTextBlocks() {
+        def mapper=new ObjectMapper();def received=new AtomicReference<String>()
+        def server=HttpServer.create(new InetSocketAddress('127.0.0.1',0),0)
+        server.createContext('/messages',{ exchange ->
+            received.set(new String(exchange.requestBody.readAllBytes(),StandardCharsets.UTF_8))
+            assertThat(exchange.requestHeaders.getFirst('x-api-key')).isEqualTo('claude-test-key')
+            assertThat(exchange.requestHeaders.getFirst('anthropic-version')).isEqualTo('2023-06-01')
+            def json=mapper.writeValueAsString([reply:'Hola.',translation:'Hello.',correction:'Use soy.',suggestions:['Soy estudiante.']])
+            byte[] body=mapper.writeValueAsBytes([content:[[type:'text',text:json]]])
+            exchange.sendResponseHeaders(200,body.length);exchange.responseBody.write(body);exchange.close()
+        } as com.sun.net.httpserver.HttpHandler)
+        server.start()
+        try {
+            def service=new TutorService(mapper);service.key='claude-test-key';service.provider='anthropic';service.model='test-model';service.url='http://127.0.0.1:'+server.address.port+'/messages'
+            def reply=service.chat('claude-test',new CourseCatalog(mapper).course('es'),new TutorService.ChatRequest('introductions','Yo es de Inglaterra.',[]))
+            assertThat(reply.mode()).isEqualTo('ai');assertThat(reply.correction()).contains('soy')
+            def body=mapper.readTree(received.get())
+            assertThat(body.path('system').asText()).contains('Luma')
+            assertThat(body.path('max_tokens').asInt()).isEqualTo(450)
+            assertThat(body.has('response_format')).isFalse()
+            assertThat(body.path('messages')[0].path('role').asText()).isEqualTo('user')
+        } finally {server.stop(0)}
+    }
+    @Test void guidedModeCorrectsKnownPatternsAndNeverInventsAFluencyScore() {
+        def service=new TutorService(new ObjectMapper());service.key=''
+        def course=new CourseCatalog(new ObjectMapper()).course('es')
+        def request=new TutorService.ChatRequest('introductions','Yo es de Inglaterra.',[])
+        def reply=service.chat('guided-test',course,request)
+        assertThat(reply.correction()).contains('Soy de Inglaterra')
+        assertThat(reply.notice()).contains('not accuracy')
+        def review=service.review('guided-test',course,request)
+        assertThat(review.score).isNull();assertThat(review.improvements).isNotEmpty()
+        assertThat(service.review('guided-test',course,new TutorService.ChatRequest('introductions','Soy de Inglaterra.',[])).score).isNull()
+    }
 }

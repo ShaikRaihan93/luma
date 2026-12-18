@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,9 +11,7 @@ import {
   Lock,
   Zap,
   BookOpen,
-  Target,
   CheckCircle2,
-  AlertCircle,
 } from "lucide-react";
 import { API_BASE } from "./api";
 
@@ -33,6 +31,11 @@ export default function Admin() {
       () => sessionStorage.getItem("luma-admin-token") || "",
     ),
     [password, setPassword] = useState(""),
+    [username, setUsername] = useState("owner"),
+    [newUsername, setNewUsername] = useState(""),
+    [newPassword, setNewPassword] = useState(""),
+    [audit, setAudit] = useState([]),
+    [adminNotice, setAdminNotice] = useState(""),
     [tab, setTab] = useState("overview"),
     [analytics, setAnalytics] = useState(null),
     [users, setUsers] = useState(null),
@@ -102,7 +105,7 @@ export default function Admin() {
     try {
       const r = await request("/session", {
         method: "POST",
-        body: { password },
+        body: { username, password },
         session: "",
       });
       sessionStorage.setItem("luma-admin-token", r.token);
@@ -152,12 +155,22 @@ export default function Admin() {
           <p>Sign in to view learner profiles and platform analytics.</p>
           <form onSubmit={login}>
             <label>
+              Admin sign-in name
+              <input
+                required
+                autoComplete="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                maxLength={120}
+              />
+            </label>
+            <label>
               Admin password
               <input
                 type="password"
                 autoComplete="current-password"
                 required
-                maxLength={200}
+                maxLength={128}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -182,6 +195,73 @@ export default function Admin() {
         </main>
       ) : (
         <main className="admin-main">
+          <details className="admin-security">
+            <summary>Administrator accounts & audit log</summary>
+            <form
+              className="settings-form"
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setAdminNotice("");
+                try {
+                  await request("/accounts", {
+                    method: "POST",
+                    body: { username: newUsername, password: newPassword },
+                  });
+                  setAdminNotice(
+                    "Administrator created. Share credentials privately.",
+                  );
+                  setNewPassword("");
+                  setNewUsername("");
+                } catch (e) {
+                  setAdminNotice(e.message);
+                }
+              }}
+            >
+              <label>
+                New administrator name
+                <input
+                  required
+                  minLength={3}
+                  maxLength={60}
+                  value={newUsername}
+                  onChange={(e) => setNewUsername(e.target.value)}
+                />
+              </label>
+              <label>
+                New administrator password
+                <input
+                  required
+                  type="password"
+                  minLength={12}
+                  maxLength={128}
+                  autoComplete="new-password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                />
+              </label>
+              <button className="btn outline">Add administrator</button>
+            </form>
+            <p role="status">{adminNotice}</p>
+            <button
+              className="text-button"
+              onClick={async () => {
+                try {
+                  setAudit(await request("/audit"));
+                } catch (e) {
+                  setAdminNotice(e.message);
+                }
+              }}
+            >
+              Load latest 100 audit events
+            </button>
+            <ul>
+              {audit.map((r, i) => (
+                <li key={i}>
+                  {date(String(r.occurred_at))} · {r.username} · {r.action}
+                </li>
+              ))}
+            </ul>
+          </details>
           <div className="admin-heading">
             <div>
               <span className="eyebrow">LUMA / OPERATIONS</span>

@@ -22,6 +22,9 @@ services:
       DATABASE_USER: luma
       DATABASE_PASSWORD: ${DATABASE_PASSWORD}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      FLYWAY_BASELINE_ON_MIGRATE: ${FLYWAY_BASELINE_ON_MIGRATE:-false}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-owner}
+      AI_PROVIDER: ${AI_PROVIDER:-openai}
       AI_API_KEY: ${AI_API_KEY:-}
       AI_API_URL: ${AI_API_URL:-https://api.openai.com/v1/chat/completions}
       AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
@@ -39,12 +42,12 @@ services:
   web:
     build: ./frontend
     ports:
-      - "127.0.0.1:${WEB_PORT:-9090}:80"
+      - "127.0.0.1:${WEB_PORT:-9090}:8080"
     depends_on:
       api:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1/"]
+      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:8080/"]
       interval: 15s
       timeout: 5s
       retries: 5

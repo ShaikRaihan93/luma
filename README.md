@@ -26,6 +26,8 @@ There are **135 lessons and 45 two-part level/module challenges**. Each level or
 - Selected introductory words include usage examples and example audio.
 - Return to the teaching material during a quiz without losing your question or answer.
 - Server-side grading and prerequisite enforcement; clients submit answers, not scores.
+- Per-question feedback with explanations and working 1–4 answer shortcuts.
+- Completed practice maintains the streak even when replay XP is zero. Lesson/challenge rewards remain one-time.
 - At least 70% accuracy to pass. The next core level unlocks after all lessons and its challenge.
 - Challenges combine word matching and phrase recall. First matching attempts count toward the result.
 - Searchable, deduplicated vocabulary, favourites, and flashcards.
@@ -46,7 +48,7 @@ Each module has its own prerequisites and assessment. Progress and XP contribute
 
 Introductions, café orders, directions, and grammar practice each have a clear practice goal. Type, select a suggested reply, or dictate on a supported device. Play back the coach's messages and teaching examples.
 
-With AI configured, the coach uses recent context, responds in the target language, supplies English help, and suggests corrections and replies. Without a key, or if the provider fails, the app clearly labels its scripted **guided practice**. Guided mode is not an open-ended AI model and does not analyse arbitrary grammar.
+With AI configured, the coach uses recent context, responds in the target language, supplies English help, and suggests corrections and replies. Use **Review conversation** for an AI-estimated text grammar/clarity score and next steps. It is not a proficiency or pronunciation certification. Without a key, or if the provider fails, the app clearly labels its scripted **guided practice**. Guided mode is not an open-ended AI model. It catches a small set of explicitly defined errors (for example, “Yo es” → “Soy”), labels unchecked replies, and provides a limited pattern review without inventing a fluency score. Conversation XP rewards participation, not correctness.
 
 Browser speech services and the native Android bridge provide text-to-speech and optional dictation. Device voices must support the selected language. Dictation transcribes words; **pronunciation is not graded**.
 
@@ -57,15 +59,22 @@ A separate password-protected admin workspace provides:
 - Profile totals, daily/weekly activity, XP, lesson and challenge completions, and average saved accuracy.
 - Seven-day XP charts and course usage statistics.
 - Searchable, paginated learner profiles with course, progress, XP, and activity dates.
-- Separate eight-hour admin sessions, sign-out/revocation, constant-time password comparison, and sign-in rate limiting.
+- Individual administrator names/passwords, database-backed eight-hour sessions, sign-out/revocation, PBKDF2 password hashes, and per-client sign-in rate limiting.
+- Administrator creation and a latest-100 security audit log for sign-ins, failed sign-ins, sign-outs, and account creation.
 
-The admin panel is read-only. It does not return recovery keys, token hashes, admin passwords, or chat transcripts. “Users” are currently **device profiles**, not verified email accounts. Local analytics include profiles created during manual and automated testing. Historical profiles may lack registration timestamps.
+Learner data is read-only in admin. Analytics use SQL aggregation and database pagination rather than loading learner collections. Admin does not return recovery keys, token hashes, passwords, or chat transcripts. “Users” counts **learning profiles**, whether guests or linked to optional accounts; these are not verified email identities. Local analytics include profiles created during manual and automated testing. Historical profiles may lack registration timestamps.
+
+### Optional accounts and guest privacy
+
+Browsing the curriculum does not create a database profile. Starting a practice activity creates a guest profile; creation is limited to 10 per client IP per hour. In profile settings, create an optional sign-in name/password account to retain existing progress, or sign in on another device. Learner sessions last 30 days; administrator sessions last eight hours and survive API restarts. Sign-out revokes that session. Passwords use PBKDF2-HMAC-SHA256 with 210,000 iterations and random salts; they are never stored in plain text.
+
+Email-like names are accepted as identifiers only: email verification, reset emails, Google sign-in, and automatic merging of two profiles are not implemented. Keep your credentials and private guest recovery key. A backup downloaded while signed in contains an expiring session token; sign-in remains the long-term recovery method. Chat transcripts and favourites remain local to each device; account sync currently covers server-held course progress, XP and preferences.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    Browser[Browser: React] -->|localhost:9090| Web[Nginx container: 80]
+    Browser[Browser: React] -->|localhost:9090| Web[Nginx container: 8080]
     Android[Android: React + Capacitor] -->|emulator / HTTPS deployment| Web
     Web -->|/api| API[Spring Boot + Groovy: 8080]
     API --> Learning[Courses, prerequisites, grading and progress]
@@ -89,12 +98,12 @@ Docker runs **web + API + database**. Android is compiled separately with Gradle
 | --- | --- |
 | Backend | Spring Boot 3.5.16, Groovy 4, Java 17 runtime |
 | API and validation | Spring Web, Jakarta Bean Validation |
-| Persistence | Spring Data JPA / Hibernate, MariaDB 11.4 |
+| Persistence | Spring Data JPA / Hibernate, JDBC analytics, Flyway, MariaDB 11.4 |
 | Local development database | Persistent H2 file, MySQL compatibility mode |
 | Backend build | Gradle 8.14 wrapper, **Groovy DSL** |
 | Frontend | React 19, JavaScript/JSX, Vite 7, custom CSS, Lucide icons |
 | Android | Capacitor 6.2.4, Android SDK 34, native text-to-speech/speech-input plugin |
-| AI | Server-side OpenAI-compatible Chat Completions adapter |
+| AI | Server-side OpenAI-compatible and Anthropic Messages adapters |
 | Deployment | Docker Compose, multi-stage Dockerfiles, Nginx |
 | Tests | JUnit/Spring tests in Groovy, Playwright browser journeys |
 
@@ -102,7 +111,7 @@ Docker runs **web + API + database**. Android is compiled separately with Gradle
 
 | Service | Address | Host exposure |
 | --- | --- | --- |
-| Complete Docker app | **http://localhost:9090** → Nginx `80` | Localhost only |
+| Complete Docker app | **http://localhost:9090** → Nginx `8080` | Localhost only |
 | Admin UI | **http://localhost:9090/#admin** | Same web port; password required |
 | API in Docker | `api:8080` | Internal only; accessed through `/api` |
 | MariaDB in Docker | `db:3306` | Internal only |
@@ -129,7 +138,7 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Open http://localhost:9090. Open `/#admin` and use your `ADMIN_PASSWORD` for administration. Startup waits for database and API health.
+Open http://localhost:9090. Open `/#admin` directly (it is not advertised in learner navigation). The first administrator uses `ADMIN_USERNAME` (default `owner`) and `ADMIN_PASSWORD`. This bootstraps only when no administrator exists; later environment changes do not reset stored passwords. Add individual administrators through the admin security section. Startup waits for database and API health.
 
 ```sh
 docker compose logs -f api          # logs
@@ -186,6 +195,25 @@ For an OpenAI-compatible local provider, configure its endpoint/model and use `A
 Keep credentials out of `VITE_` variables, frontend source, Android assets, logs, and Git.
 
 References: [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart), [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create).
+
+### Anthropic / Claude
+
+Set `AI_PROVIDER=anthropic`, `AI_API_URL=https://api.anthropic.com/v1/messages`, `AI_MODEL` to a Claude model ID enabled for your account, and `AI_API_KEY` to your Anthropic API key. Recreate the API container. The adapter sends `system`, `messages`, `max_tokens`, `x-api-key`, and `anthropic-version` and parses text content blocks using the [Anthropic Messages API](https://platform.claude.com/docs/en/api/messages/create). Do not put provider keys in frontend variables. Adapter tests use local fake providers; no paid request is required to run tests.
+
+### Database upgrades and proxy deployment
+
+Flyway migrations live in `backend/src/main/resources/db/migration`; Hibernate uses `validate`. Fresh databases migrate automatically. For a database created by the older Hibernate `update` build, make a database backup first, then run once:
+
+```sh
+FLYWAY_BASELINE_ON_MIGRATE=true docker compose up -d --build --wait
+docker compose up -d --wait
+```
+
+The first command baselines the existing learner schema at V1 and applies V2 for accounts/indexes. The second returns baseline protection to its default `false`. This assumes the existing four learner tables match the old Luma schema; do not enable baselining for an arbitrary database. Never use `down -v` to upgrade a database you want to keep.
+
+Nginx runs as an unprivileged user on internal port 8080, and replaces incoming forwarded-IP headers before proxying. Spring's native forwarding support trusts the internal proxy; the API is not published on the host. When introducing another load balancer, explicitly configure its trusted addresses and real-IP handling. API/profile/auth burst limits are per process; multiple replicas need a shared gateway limiter. Admin security events are persisted; configure retention appropriate for your deployment.
+
+CSP and standard security headers apply to HTML and assets. HSTS is sent only when Nginx itself serves HTTPS. This localhost HTTP demo deliberately does not send HSTS; an external HTTPS terminator must set it there.
 
 ## Android
 
@@ -285,13 +313,17 @@ Choose a licence before publishing as open source. No open-source licence is ass
 
 1. **Teaching:** expand other core courses to German's depth, native-speaker review, CEFR-aligned objectives, placement tests, and additional instruction languages.
 2. **Practice:** spaced repetition driven by mistakes, sentence construction, listening-only challenges, and optional learning plans/reminders.
-3. **AI:** streamed replies, real-time spoken sessions, lesson-aware coaching, post-conversation reviews, provider budgets, and model evaluations.
+3. **AI:** streamed replies, real-time spoken sessions, lesson-aware coaching, richer conversation evaluations, provider budgets, and model evaluations.
 4. **Speech:** dedicated pronunciation assessment; dictation alone cannot provide a valid pronunciation score.
-5. **Accounts:** real sign-in/recovery, verified identities where appropriate, cross-device sync, and offline Android lessons.
-6. **Analytics:** exercise-attempt history, lesson funnels, difficult-question analysis, retention cohorts, and efficient database-level aggregation.
-7. **Operations:** Flyway/Liquibase migrations, automated backups/restore drills, CI, API contracts, visual regression checks, monitoring, and global abuse controls.
+5. **Accounts:** email verification/reset, Google sign-in, secure account recovery, transcript/favourite sync, and offline Android lessons.
+6. **Analytics:** exercise-attempt history, lesson funnels, difficult-question analysis, retention cohorts, and indexed search tuning at production scale.
+7. **Operations:** migration CI checks, automated backups/restore drills, CI, API contracts, visual regression checks, monitoring, and global abuse controls.
 8. **Accessibility:** screen-reader and keyboard audits, adjustable typography, stronger contrast options, and reduced-data mode.
 9. **Release:** update Android tooling for store requirements, configure release signing, build an AAB, and deploy behind HTTPS.
-10. **Maintainability:** split large React screens, document the API with OpenAPI, and add a reviewed curriculum editor.
+10. **Maintainability:** continue splitting the remaining dashboard views, document the API with OpenAPI, and add a reviewed curriculum editor.
 
 These are proposed next steps, not implemented features.
+
+## Review remediation
+
+See [the review resolution log](docs/REVIEW-FIXES.md) and [verification details](docs/VERIFICATION.md) for the supplied report’s fixes, upgrade checks and limits.

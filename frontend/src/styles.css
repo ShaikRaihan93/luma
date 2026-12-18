@@ -293,14 +293,14 @@ select {
 .brand-tag {
   display: block;
   font-family: Consolas, monospace;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 2px;
   color: #93998c;
   margin-top: 12px;
 }
 .sidebar-label {
   font-family: Consolas, monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.5px;
   color: #9ba08f;
   margin: 47px 14px 14px;
@@ -350,7 +350,7 @@ select {
   padding-top: 23px;
 }
 .sidebar-course > .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: #9aa08e;
 }
 .sidebar-course > strong {
@@ -369,7 +369,7 @@ select {
 }
 .sidebar-course small {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   color: #9ba18f;
   margin-top: 8px;
 }
@@ -399,7 +399,7 @@ select {
 }
 .profile small {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   color: #999f90;
   margin-top: 5px;
 }
@@ -514,7 +514,7 @@ select {
 }
 .course-popover > .eyebrow {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   color: #939d87;
   margin: 2px 8px 12px;
 }
@@ -563,7 +563,7 @@ select {
 }
 .page-heading > .eyebrow,
 .page-heading .eyebrow {
-  font-size: 9px;
+  font-size: 11px;
   color: #8d9782;
   letter-spacing: 1.3px;
 }
@@ -606,7 +606,7 @@ select {
 }
 .hero-copy > .eyebrow {
   color: #8d9a7d;
-  font-size: 9px;
+  font-size: 11px;
 }
 .hero h2 {
   font-size: 42px;
@@ -632,7 +632,7 @@ select {
   margin-top: 24px;
 }
 .course-facts > span {
-  font-size: 8px;
+  font-size: 11px;
   color: #98a38a;
   line-height: 1.6;
 }
@@ -651,7 +651,7 @@ select {
   gap: 24px;
 }
 .hero-caption {
-  font-size: 9px;
+  font-size: 11px;
   color: #9ca68f;
   line-height: 1.7;
   margin-top: 10px;
@@ -672,7 +672,7 @@ select {
   justify-content: space-between;
   gap: 15px;
   font-family: Consolas, monospace;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1px;
   color: #6e7c43;
 }
@@ -740,7 +740,7 @@ select {
 }
 .subtle-tag {
   font-family: Consolas, monospace;
-  font-size: 8px;
+  font-size: 11px;
   color: #82946a;
   border: 1px solid #d8e0c9;
   border-radius: 3px;
@@ -750,7 +750,7 @@ select {
 }
 .path-count {
   font-family: Consolas, monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: #95a084;
   white-space: nowrap;
 }
@@ -804,12 +804,12 @@ select {
   align-items: center;
   flex-wrap: wrap;
   gap: 9px;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1px;
   color: #9aa78a;
 }
 .unit-status {
-  font-size: 6px;
+  font-size: 11px;
   letter-spacing: 0.8px;
   color: #8c9b76;
   background: #eef3e5;
@@ -844,7 +844,7 @@ select {
   align-items: flex-start;
   gap: 12px;
   padding: 0 20px 17px;
-  font-size: 8px;
+  font-size: 11px;
   color: #a2ad94;
   line-height: 1.7;
 }
@@ -930,7 +930,7 @@ select {
   align-items: center;
   gap: 7px;
   color: #a0ac8f;
-  font-size: 9px;
+  font-size: 11px;
   margin-top: 4px;
 }
 .lesson-start,
@@ -965,7 +965,7 @@ select {
 }
 .level-game small {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   color: #a1ae8d;
   margin-top: 5px;
 }
@@ -1008,7 +1008,7 @@ select {
   flex: 1;
 }
 .conversation-banner .eyebrow {
-  font-size: 7px;
+  font-size: 11px;
   color: #9aa889;
 }
 .conversation-banner h3 {
@@ -1050,11 +1050,11 @@ select {
   letter-spacing: -0.3px;
 }
 .card-title .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: #9aa98b;
 }
 .card-title .text-button {
-  font-size: 9px;
+  font-size: 11px;
 }
 .goal-content {
   display: flex;
@@ -1085,7 +1085,7 @@ select {
   letter-spacing: 0;
 }
 .goal-content p {
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.8;
   color: #9aa88a;
   max-width: 110px;
@@ -1099,7 +1099,7 @@ select {
   border-top: 1px solid #e9eedf;
   margin-top: 20px;
   padding-top: 16px;
-  font-size: 9px;
+  font-size: 11px;
   color: #99a68b;
 }
 .goal-foot > span {
@@ -1137,7 +1137,7 @@ select {
   padding-top: 15px;
 }
 .snapshot-foot > span {
-  font-size: 9px;
+  font-size: 11px;
   color: #9da88f;
   display: block;
   margin-bottom: 10px;
@@ -1164,7 +1164,7 @@ select {
   flex-direction: column;
 }
 .speak-card > .eyebrow {
-  font-size: 7px;
+  font-size: 11px;
   color: #91a477;
   letter-spacing: 0.9px;
 }
@@ -1197,12 +1197,12 @@ select {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 9px;
+  font-size: 11px;
   color: #9aa98a;
   line-height: 1.7;
 }
 .speak-card .mode-note {
-  font-size: 8px;
+  font-size: 11px;
   margin-top: 12px;
 }
 .tip-card {
@@ -1215,7 +1215,7 @@ select {
   margin-top: 2px;
 }
 .tip-card .eyebrow {
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 1px;
   color: #9dac8b;
 }
@@ -1233,7 +1233,7 @@ select {
   border-top: 1px solid var(--line);
   padding: 23px 0;
   margin-top: 37px;
-  font-size: 9px;
+  font-size: 11px;
   color: #9ca58e;
 }
 .page-footer > span:first-child {
@@ -1243,7 +1243,7 @@ select {
 }
 .page-footer > span:last-child {
   font-family: Consolas, monospace;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 .mobile-toggle,
@@ -1337,7 +1337,7 @@ select {
 .chat-day {
   text-align: center;
   font-family: Consolas, monospace;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1px;
   color: #b2bca5;
   margin-bottom: 26px;
@@ -1403,7 +1403,7 @@ select {
   line-height: 1.8;
 }
 .guided-label {
-  font-size: 8px;
+  font-size: 11px;
   color: #b1bca1;
   display: block;
   margin-top: 7px;
@@ -1439,7 +1439,7 @@ select {
 }
 .suggested-replies > span {
   font-family: Consolas, monospace;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.7px;
   color: #aab89a;
   margin-right: 4px;
@@ -1502,7 +1502,7 @@ select {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 8px;
+  font-size: 11px;
   color: #a5b396;
   margin-top: 10px;
 }
@@ -1567,7 +1567,7 @@ select {
 }
 .scenario-card small {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   color: #a8b697;
   margin-top: 5px;
 }
@@ -1605,7 +1605,7 @@ select {
 }
 .coach-note small {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.9;
   margin-top: 15px;
   color: #b0bca0;
@@ -1690,7 +1690,7 @@ select {
   color: #a6b694;
 }
 .arcade-card-top .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
 }
 .game-card-art {
   height: 105px;
@@ -1718,7 +1718,7 @@ select {
 .game-details {
   display: flex;
   gap: 17px;
-  font-size: 9px;
+  font-size: 11px;
   color: #a0b38d;
   margin: 21px 0;
 }
@@ -1735,7 +1735,7 @@ select {
   min-height: 39px;
 }
 .best-score {
-  font-size: 9px;
+  font-size: 11px;
   color: #9bb47f;
   display: block;
   text-align: center;
@@ -1850,7 +1850,7 @@ select {
   gap: 5px;
 }
 .word-card .eyebrow {
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.7px;
   color: #a3ba8e;
 }
@@ -1873,7 +1873,7 @@ select {
   margin: 6px 0 10px;
 }
 .pronunciation {
-  font-size: 9px;
+  font-size: 11px;
   color: #b2c29f;
   font-style: italic;
   margin-bottom: 9px;
@@ -1890,7 +1890,7 @@ select {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 8px;
+  font-size: 11px;
   color: #acc19a;
 }
 .word-card-foot > .icon-btn {
@@ -1969,12 +1969,12 @@ select {
   gap: 9px;
   flex: 1;
   position: relative;
-  font-size: 9px;
+  font-size: 11px;
   color: #b5c5a4;
 }
 .day-xp {
   min-height: 11px;
-  font-size: 8px;
+  font-size: 11px;
   color: #9bb67f;
 }
 .bar-space {
@@ -2098,7 +2098,7 @@ select {
   color: #9cb487;
 }
 .modal > .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: #a1bb89;
 }
 .modal > h2 {
@@ -2171,7 +2171,7 @@ select {
   font-weight: 500;
 }
 .goal-options span {
-  font-size: 8px;
+  font-size: 11px;
   color: #b0c79a;
 }
 .profile-backup {
@@ -2180,7 +2180,7 @@ select {
   padding-top: 18px;
 }
 .profile-backup > p {
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.9;
   color: #b0c59b;
 }
@@ -2194,7 +2194,7 @@ select {
   color: #99b67c;
 }
 .profile-backup details {
-  font-size: 9px;
+  font-size: 11px;
   color: #b5c9a3;
   margin-top: 16px;
 }
@@ -2225,7 +2225,7 @@ select {
   color: #a2bf88;
 }
 .exercise-top .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.8px;
   color: #a7bd92;
 }
@@ -2238,7 +2238,7 @@ select {
   padding: 33px 38px;
 }
 .exercise-content > .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: #b0c79b;
 }
 .exercise-content > h2 {
@@ -2270,7 +2270,7 @@ select {
 }
 .study-index {
   font-family: Consolas, monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: #b7cda6;
 }
 .study-word > div {
@@ -2290,7 +2290,7 @@ select {
   color: #b0c79e;
 }
 .study-word small {
-  font-size: 9px;
+  font-size: 11px;
   font-style: italic;
   color: #bdd0ac;
 }
@@ -2439,7 +2439,7 @@ select {
 .quiz-note {
   display: block;
   text-align: center;
-  font-size: 9px;
+  font-size: 11px;
   color: #c1d4af;
   margin-top: 14px;
 }
@@ -2662,7 +2662,7 @@ select {
   background: #f7fbea;
 }
 .flashcard > .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: #b4ce9e;
 }
 .flashcard > strong {
@@ -2923,7 +2923,7 @@ p,
     font-size: 21px;
   }
   .course-facts > span {
-    font-size: 7px;
+    font-size: 11px;
   }
   .hero .btn {
     font-size: 10px;
@@ -2931,7 +2931,7 @@ p,
     gap: 14px;
   }
   .hero-caption {
-    font-size: 8px;
+    font-size: 11px;
   }
   .right-column .side-card {
     padding: 17px;
@@ -2946,14 +2946,14 @@ p,
     font-size: 10px;
   }
   .goal-content p {
-    font-size: 8px;
+    font-size: 11px;
   }
   .ring {
     transform: scale(0.9);
     margin: -4px;
   }
   .goal-foot {
-    font-size: 8px;
+    font-size: 11px;
   }
   .unit-header {
     padding: 17px 14px;
@@ -2968,10 +2968,10 @@ p,
   }
   .unit-preview {
     padding: 0 14px 16px;
-    font-size: 7px;
+    font-size: 11px;
   }
   .unit-heading-copy > .eyebrow {
-    font-size: 7px;
+    font-size: 11px;
     gap: 7px;
   }
   .unit-status {
@@ -2987,11 +2987,11 @@ p,
     font-size: 10px;
   }
   .speak-card .btn {
-    font-size: 9px;
+    font-size: 11px;
     gap: 6px;
   }
   .speak-card .mode-note {
-    font-size: 7px;
+    font-size: 11px;
   }
   .conversation-banner {
     padding: 17px;
@@ -3002,10 +3002,10 @@ p,
     font-size: 14px;
   }
   .conversation-banner p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .conversation-banner > .btn {
-    font-size: 9px;
+    font-size: 11px;
     padding: 9px 10px;
     gap: 6px;
   }
@@ -3016,7 +3016,7 @@ p,
     font-size: 36px;
   }
   .welcome-name {
-    font-size: 9px;
+    font-size: 11px;
   }
   .conversation-layout {
     grid-template-columns: minmax(0, 1fr) 230px;
@@ -3030,7 +3030,7 @@ p,
     font-size: 10px;
   }
   .scenario-card small {
-    font-size: 7px;
+    font-size: 11px;
   }
   .game-grid {
     gap: 13px;
@@ -3048,7 +3048,7 @@ p,
     padding: 20px;
   }
   .stat-card > span:last-child {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 @media (max-width: 1000px) and (min-width: 761px) {
@@ -3081,7 +3081,7 @@ p,
     gap: 24px;
   }
   .course-facts > span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .phrase-poster > strong {
     font-size: 72px;
@@ -3206,7 +3206,7 @@ p,
     margin-top: 12px;
   }
   .page-heading .eyebrow {
-    font-size: 7px;
+    font-size: 11px;
     letter-spacing: 1px;
   }
   .page-heading p {
@@ -3248,7 +3248,7 @@ p,
     font-size: 25px;
   }
   .course-facts > span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .hero .btn {
     margin-top: 26px;
@@ -3258,7 +3258,7 @@ p,
     gap: 22px;
   }
   .hero-caption {
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.8;
   }
   .phrase-poster {
@@ -3280,11 +3280,11 @@ p,
     line-height: 1.9;
   }
   .path-count {
-    font-size: 7px;
+    font-size: 11px;
     white-space: nowrap;
   }
   .subtle-tag {
-    font-size: 7px;
+    font-size: 11px;
   }
   .learning-path {
     grid-template-columns: 1fr;
@@ -3303,11 +3303,11 @@ p,
     margin-top: 5px;
   }
   .unit-heading-copy > .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     gap: 9px;
   }
   .unit-status {
-    font-size: 6px;
+    font-size: 11px;
   }
   .unit-description {
     font-size: 10px;
@@ -3315,7 +3315,7 @@ p,
   }
   .unit-preview {
     padding: 0 17px 17px;
-    font-size: 9px;
+    font-size: 11px;
   }
   .unit-preview > span:first-child {
     max-width: 74%;
@@ -3331,12 +3331,12 @@ p,
     font-size: 12px;
   }
   .lesson-info small {
-    font-size: 9px;
+    font-size: 11px;
     gap: 5px;
   }
   .lesson-start,
   .lesson-score {
-    font-size: 9px;
+    font-size: 11px;
     gap: 6px;
   }
   .lesson-number {
@@ -3351,7 +3351,7 @@ p,
     font-size: 11px;
   }
   .level-game small {
-    font-size: 8px;
+    font-size: 11px;
     line-height: 1.9;
   }
   .conversation-banner {
@@ -3365,7 +3365,7 @@ p,
     font-size: 15px;
   }
   .conversation-banner .eyebrow {
-    font-size: 6px;
+    font-size: 11px;
   }
   .conversation-banner p {
     font-size: 10px;
@@ -3396,10 +3396,10 @@ p,
     line-height: 1.7;
   }
   .card-title .text-button {
-    font-size: 8px;
+    font-size: 11px;
   }
   .card-title .eyebrow {
-    font-size: 7px;
+    font-size: 11px;
   }
   .goal-content {
     flex-direction: column;
@@ -3414,7 +3414,7 @@ p,
     font-size: 10px;
   }
   .goal-content p {
-    font-size: 8px;
+    font-size: 11px;
     line-height: 1.9;
     max-width: 125px;
   }
@@ -3424,7 +3424,7 @@ p,
     margin: 0 0 -10px 0;
   }
   .goal-foot {
-    font-size: 6px;
+    font-size: 11px;
     padding-top: 13px;
     margin-top: 16px;
     gap: 4px;
@@ -3433,7 +3433,7 @@ p,
     width: 11px;
   }
   .goal-foot strong {
-    font-size: 8px;
+    font-size: 11px;
   }
   .course-snapshot > div:not(.card-title):not(.snapshot-foot) {
     margin-top: 20px;
@@ -3445,14 +3445,14 @@ p,
     font-size: 11px;
   }
   .course-snapshot p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .snapshot-foot {
     margin-top: 20px;
     padding-top: 13px;
   }
   .snapshot-foot > span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .right-column .speak-card,
   .right-column .tip-card {
@@ -3461,7 +3461,7 @@ p,
   .page-footer {
     margin-top: 29px;
     padding: 23px 0 110px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .page-footer > span:last-child {
     display: none;
@@ -3493,7 +3493,7 @@ p,
     background: #eef4e3;
   }
   .mobile-nav span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .mobile-nav svg {
     width: 19px;
@@ -3529,7 +3529,7 @@ p,
     font-size: 13px;
   }
   .chat-header .mode-note {
-    font-size: 7px;
+    font-size: 11px;
     gap: 4px;
   }
   .chat-messages {
@@ -3553,10 +3553,10 @@ p,
     max-width: 88%;
   }
   .message-translation {
-    font-size: 9px;
+    font-size: 11px;
   }
   .guided-label {
-    font-size: 7px;
+    font-size: 11px;
   }
   .chat-composer-area {
     padding: 12px;
@@ -3565,10 +3565,10 @@ p,
     gap: 6px;
   }
   .suggested-replies > span {
-    font-size: 6px;
+    font-size: 11px;
   }
   .suggested-replies > button {
-    font-size: 9px;
+    font-size: 11px;
     padding: 7px 8px;
   }
   .chat-composer {
@@ -3578,7 +3578,7 @@ p,
     font-size: 11px;
   }
   .composer-note {
-    font-size: 7px;
+    font-size: 11px;
     gap: 5px;
     line-height: 1.8;
   }
@@ -3605,10 +3605,10 @@ p,
     gap: 7px;
   }
   .scenario-card strong {
-    font-size: 9px;
+    font-size: 11px;
   }
   .scenario-card small {
-    font-size: 7px;
+    font-size: 11px;
     line-height: 1.8;
   }
   .scenario-icon {
@@ -3673,7 +3673,7 @@ p,
     font-size: 10px;
   }
   .game-details {
-    font-size: 9px;
+    font-size: 11px;
     margin: 15px 0;
   }
   .arcade-card > .btn,
@@ -3701,7 +3701,7 @@ p,
   .flash-banner > .btn {
     margin-left: 39px;
     min-height: 36px;
-    font-size: 9px;
+    font-size: 11px;
     padding: 10px;
   }
   .wordbook-toolbar {
@@ -3716,7 +3716,7 @@ p,
     padding: 11px 0;
   }
   .wordbook-toolbar > .btn {
-    font-size: 8px;
+    font-size: 11px;
     min-height: 34px;
     padding: 8px;
     gap: 6px;
@@ -3732,7 +3732,7 @@ p,
     font-size: 11px;
   }
   .search-box > span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .word-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3743,7 +3743,7 @@ p,
     min-height: 170px;
   }
   .word-card .eyebrow {
-    font-size: 6px;
+    font-size: 11px;
     letter-spacing: 0.4px;
   }
   .word-card .favourite {
@@ -3761,10 +3761,10 @@ p,
     font-size: 10px;
   }
   .pronunciation {
-    font-size: 7px;
+    font-size: 11px;
   }
   .word-card-foot > span {
-    font-size: 7px;
+    font-size: 11px;
   }
   .word-card-foot > .icon-btn {
     width: 28px;
@@ -3790,7 +3790,7 @@ p,
     margin-top: 17px;
   }
   .stat-card > span:last-child {
-    font-size: 9px;
+    font-size: 11px;
   }
   .progress-columns {
     grid-template-columns: 1fr;
@@ -3805,7 +3805,7 @@ p,
     font-size: 10px;
   }
   .progress-columns .goal-foot {
-    font-size: 9px;
+    font-size: 11px;
   }
   .big-chart .card-title h2 {
     font-size: 16px;
@@ -3818,14 +3818,14 @@ p,
     font-size: 14px;
   }
   .milestone p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .milestone > span:last-child {
     font-size: 12px;
     margin-left: 0;
   }
   .progress-note {
-    font-size: 9px;
+    font-size: 11px;
     align-items: flex-start;
   }
   .modal-backdrop {
@@ -3837,7 +3837,7 @@ p,
     border-radius: 7px;
   }
   .modal > .eyebrow {
-    font-size: 7px;
+    font-size: 11px;
   }
   .modal > h2 {
     font-size: 25px;
@@ -3861,7 +3861,7 @@ p,
     line-height: 1.6;
   }
   .exercise-top .eyebrow {
-    font-size: 6px;
+    font-size: 11px;
     letter-spacing: 0.7px;
   }
   .exercise-badge {
@@ -3876,7 +3876,7 @@ p,
     line-height: 1.5;
   }
   .exercise-content > .eyebrow {
-    font-size: 7px;
+    font-size: 11px;
   }
   .study-words {
     gap: 9px;
@@ -3893,13 +3893,13 @@ p,
     font-size: 10px;
   }
   .study-word small {
-    font-size: 8px;
+    font-size: 11px;
   }
   .study-index {
-    font-size: 8px;
+    font-size: 11px;
   }
   .lesson-tip {
-    font-size: 9px;
+    font-size: 11px;
     text-align: center;
     line-height: 1.9;
   }
@@ -3933,7 +3933,7 @@ p,
   .answer-option > span {
     width: 22px;
     height: 22px;
-    font-size: 9px;
+    font-size: 11px;
   }
   .listen-prompt {
     font-size: 10px;
@@ -3962,7 +3962,7 @@ p,
     font-size: 26px;
   }
   .challenge-rules {
-    font-size: 9px;
+    font-size: 11px;
     gap: 14px;
     flex-wrap: wrap;
   }
@@ -3977,7 +3977,7 @@ p,
     font-size: 24px;
   }
   .result-stats span {
-    font-size: 9px;
+    font-size: 11px;
   }
   .result-content > p {
     font-size: 11px;
@@ -3996,7 +3996,7 @@ p,
     font-size: 10px;
   }
   .answer-review p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .flashcard {
     min-height: 220px;
@@ -4006,7 +4006,7 @@ p,
     font-size: 26px;
   }
   .goal-options span {
-    font-size: 7px;
+    font-size: 11px;
   }
 }
 @media (max-width: 380px) {
@@ -4039,22 +4039,22 @@ p,
     font-size: 19px;
   }
   .section-heading p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .path-count {
-    font-size: 6px;
+    font-size: 11px;
   }
   .filter-tabs {
     gap: 10px;
   }
   .filter-tabs button {
-    font-size: 9px;
+    font-size: 11px;
   }
   .wordbook-toolbar > .btn {
-    font-size: 7px;
+    font-size: 11px;
   }
   .composer-note {
-    font-size: 6px;
+    font-size: 11px;
   }
   .word-card h3 {
     font-size: 16px;
@@ -4188,7 +4188,7 @@ p,
   display: block;
   text-align: center;
   font-family: Consolas, monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: #9daf8b;
   margin-top: 13px;
 }
@@ -4232,7 +4232,7 @@ p,
 }
 .admin-label {
   font-family: Consolas, monospace;
-  font-size: 8px !important;
+  font-size: 11px !important;
   letter-spacing: 1.2px !important;
   color: #98a989 !important;
   border-left: 1px solid #dce6cf;
@@ -4279,7 +4279,7 @@ p,
   margin-bottom: 29px;
 }
 .admin-signin > .eyebrow {
-  font-size: 9px;
+  font-size: 11px;
   color: #9eb28c;
 }
 .admin-signin h1 {
@@ -4319,7 +4319,7 @@ p,
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.9;
   color: #aabd97;
   margin-top: 22px;
@@ -4337,7 +4337,7 @@ p,
 }
 .admin-heading .eyebrow {
   color: #a2b58f;
-  font-size: 9px;
+  font-size: 11px;
 }
 .admin-heading h1 {
   font-size: 38px;
@@ -4439,7 +4439,7 @@ p,
   margin-top: 7px;
 }
 .admin-panel-title > .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: #b3c9a0;
   white-space: nowrap;
 }
@@ -4484,11 +4484,11 @@ p,
   background: #a4c77d;
 }
 .admin-bars small {
-  font-size: 9px;
+  font-size: 11px;
   color: #b0c89b;
 }
 .admin-chart-note {
-  font-size: 8px;
+  font-size: 11px;
   color: #bdcfae;
   margin-top: 18px;
 }
@@ -4518,7 +4518,7 @@ p,
   height: 7px;
 }
 .admin-course-bars small {
-  font-size: 8px;
+  font-size: 11px;
   color: #bcd0a9;
   display: block;
   line-height: 1.9;
@@ -4562,7 +4562,7 @@ p,
   text-align: left;
   border-bottom: 1px solid #dce8cc;
   font-family: Consolas, monospace;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.6px;
   font-weight: 400;
   color: #afc69a;
@@ -4584,7 +4584,7 @@ p,
 .admin-table td > small {
   display: block;
   font-family: Consolas, monospace;
-  font-size: 8px;
+  font-size: 11px;
   color: #bfd2af;
   margin-top: 6px;
 }
@@ -4598,7 +4598,7 @@ p,
   border-radius: 3px;
   background: #f5faec;
   font-family: Consolas, monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: #adc796;
 }
 .admin-pagination {
@@ -4627,7 +4627,7 @@ p,
   margin-bottom: 23px;
 }
 .admin-footnote {
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.95;
   color: #b1c99d;
   margin-top: 20px;
@@ -4678,7 +4678,7 @@ p,
   color: #698750;
 }
 .admin-table td > small {
-  font-size: 9px;
+  font-size: 11px;
 }
 .number-module-lessons > button {
   color: #8da973;
@@ -4750,14 +4750,14 @@ p,
     font-size: 12px;
   }
   .numbers-entry small {
-    font-size: 9px;
+    font-size: 11px;
   }
   .mobile-nav > button {
     padding: 5px;
     min-width: 43px;
   }
   .mobile-nav span {
-    font-size: 7px;
+    font-size: 11px;
   }
   .admin-topbar {
     height: 68px;
@@ -4776,7 +4776,7 @@ p,
   }
   .admin-topbar > div > a,
   .admin-topbar > div > button {
-    font-size: 9px;
+    font-size: 11px;
     gap: 5px;
   }
   .admin-topbar > div svg {
@@ -4798,7 +4798,7 @@ p,
     font-size: 11px;
   }
   .admin-heading > .btn {
-    font-size: 9px;
+    font-size: 11px;
     padding: 9px 11px;
     min-height: 34px;
   }
@@ -4810,7 +4810,7 @@ p,
     padding: 18px 15px;
   }
   .admin-stat > div {
-    font-size: 9px;
+    font-size: 11px;
     gap: 5px;
   }
   .admin-stat > div svg {
@@ -4835,10 +4835,10 @@ p,
     font-size: 17px;
   }
   .admin-panel-title p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .admin-panel-title > .text-button {
-    font-size: 8px;
+    font-size: 11px;
     gap: 4px;
   }
   .admin-chart-grid {
@@ -4854,7 +4854,7 @@ p,
     gap: 23px;
   }
   .admin-course-bars small {
-    font-size: 8px;
+    font-size: 11px;
   }
   .admin-summary-strip {
     padding: 18px 15px;
@@ -4865,16 +4865,16 @@ p,
     font-size: 22px;
   }
   .admin-summary-strip > span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .admin-footnote {
-    font-size: 8px;
+    font-size: 11px;
   }
   .admin-table {
     font-size: 10px;
   }
   .admin-table th {
-    font-size: 7px;
+    font-size: 11px;
     padding: 10px;
   }
   .admin-table td {
@@ -4884,14 +4884,14 @@ p,
     font-size: 11px;
   }
   .admin-table td > small {
-    font-size: 8px;
+    font-size: 11px;
   }
   .admin-pagination {
-    font-size: 8px;
+    font-size: 11px;
     flex-wrap: wrap;
   }
   .admin-pagination .btn {
-    font-size: 9px;
+    font-size: 11px;
   }
   .admin-signin {
     margin: 65px auto;
@@ -4907,10 +4907,10 @@ p,
     height: 54px;
   }
   .admin-signin > small {
-    font-size: 8px;
+    font-size: 11px;
   }
   .admin-signin .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
   }
 }
 .word-example {
@@ -4931,7 +4931,7 @@ p,
 }
 .word-example > .text-button {
   align-self: flex-start;
-  font-size: 9px;
+  font-size: 11px;
   color: #8ca671;
   padding-left: 0;
   margin-top: 2px;
@@ -4958,7 +4958,7 @@ p,
 }
 .conversation-goal strong {
   font-family: Consolas, monospace;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 1px;
   font-weight: 400;
   text-transform: uppercase;

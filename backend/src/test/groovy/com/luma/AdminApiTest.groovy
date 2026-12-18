@@ -10,7 +10,7 @@ import static org.assertj.core.api.Assertions.*
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*
 
-@SpringBootTest(properties = ['spring.datasource.url=jdbc:h2:mem:luma-admin-test;MODE=MySQL;DB_CLOSE_DELAY=-1', 'spring.jpa.hibernate.ddl-auto=create-drop', 'luma.admin-password=test-admin-password-only', 'luma.ai.key='])
+@SpringBootTest(properties = ['spring.datasource.url=jdbc:h2:mem:luma-admin-test;MODE=MySQL;DB_CLOSE_DELAY=-1', 'spring.jpa.hibernate.ddl-auto=validate', 'luma.admin-password=test-admin-password-only', 'luma.ai.key='])
 @AutoConfigureMockMvc
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class AdminApiTest {
